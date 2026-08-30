@@ -14,7 +14,8 @@ export default function ContactForm() {
     lastName: "",
     email: "",
     service: "",
-    details: ""
+    details: "",
+    honey: "" // Honeypot field
   });
   
   const [loading, setLoading] = useState(false);
@@ -33,6 +34,15 @@ export default function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Honeypot spam check - if filled, silently fail
+    if (formData.honey) {
+      console.warn("Bot detected, silently ignoring submission.");
+      setSuccess(true); // Fake success for the bot
+      setTimeout(() => setSuccess(false), 5000);
+      return;
+    }
+
     if (!formData.service) {
       alert("Please select a service required.");
       return;
@@ -48,7 +58,7 @@ export default function ContactForm() {
       });
       
       setSuccess(true);
-      setFormData({ firstName: "", lastName: "", email: "", service: "", details: "" });
+      setFormData({ firstName: "", lastName: "", email: "", service: "", details: "", honey: "" });
       
       // Hide success message after 5 seconds
       setTimeout(() => setSuccess(false), 5000);
@@ -105,6 +115,13 @@ export default function ContactForm() {
             </div>
           ) : (
             <form className="space-y-10" onSubmit={handleSubmit}>
+              
+              {/* Honeypot field (hidden from view and screen readers) */}
+              <div className="hidden absolute w-0 h-0 overflow-hidden" aria-hidden="true">
+                <label htmlFor="honey">Do not fill this out if you are human</label>
+                <input type="text" id="honey" name="honey" value={formData.honey} onChange={handleChange} tabIndex="-1" autoComplete="off" />
+              </div>
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
                 <div className="relative group">
                   <input type="text" id="firstName" value={formData.firstName} onChange={handleChange} className="block w-full bg-transparent border-0 border-b border-white/20 py-3 px-0 text-white focus:ring-0 focus:border-white transition-colors peer" placeholder=" " required />

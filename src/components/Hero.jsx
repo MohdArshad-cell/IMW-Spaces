@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import Link from "next/link";
 
 export default function Hero() {
   // Stagger animation setup for smoother content loading
@@ -27,18 +28,23 @@ export default function Hero() {
   return (
     <section className="relative w-full h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden bg-black">
       
-      {/* Animated Background Image */}
+      {/* Animated Background Video */}
       <motion.div 
         initial={{ scale: 1.1 }}
         animate={{ scale: 1 }}
         transition={{ duration: 10, ease: "easeOut" }}
         className="absolute inset-0 z-0 bg-cover bg-center"
-        style={{ 
-          backgroundImage: "url('https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1920&auto=format&fit=crop')",
-        }}
       >
-        {/* Gradient Overlay instead of flat black for better depth */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/30 to-black/80"></div>
+        <video 
+          autoPlay 
+          loop 
+          muted 
+          playsInline 
+          className="absolute inset-0 w-full h-full object-cover"
+          src="https://videos.pexels.com/video-files/3206969/3206969-hd_1920_1080_25fps.mp4"
+        />
+        {/* Gradient Overlay with blur for better depth */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/40 to-black/80 backdrop-blur-[2px]"></div>
       </motion.div>
 
       {/* Main Content */}
@@ -66,14 +72,14 @@ export default function Hero() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-6 justify-center items-center"
         >
-          <a href="#contact" className="w-full sm:w-auto bg-white text-black px-10 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-gray-100 transition-all flex items-center justify-center gap-2 hover:gap-4">
+          <Link href="#contact" className="w-full sm:w-auto bg-white text-black px-10 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-gray-100 transition-all flex items-center justify-center gap-2 hover:gap-4">
             Start a Project <ArrowRight size={18} />
-          </a>
+          </Link>
           
           {/* Glassmorphism Button */}
-          <a href="#portfolio" className="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/40 transition-all">
+          <Link href="#portfolio" className="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/40 transition-all">
             Explore Portfolio
-          </a>
+          </Link>
         </motion.div>
       </motion.div>
 

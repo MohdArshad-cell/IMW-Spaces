@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import Link from "next/link";
+import Image from "next/image";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
 
@@ -101,9 +102,25 @@ export default function PortfolioGrid() {
 
         {/* Loading State or Grid */}
         {loading ? (
-          <div className="w-full h-64 flex flex-col items-center justify-center text-gray-500">
-            <Loader2 className="w-8 h-8 animate-spin mb-4" />
-            <p>Loading projects...</p>
+          <div className="grid grid-cols-1 md:grid-cols-4 auto-rows-[250px] gap-4 grid-flow-row-dense">
+            {[...Array(6)].map((_, index) => {
+              let size = "normal";
+              if (index % 6 === 0) size = "large";
+              else if (index % 6 === 3) size = "wide";
+              else if (index % 6 === 2) size = "tall";
+              
+              return (
+                <div 
+                  key={index} 
+                  className={`bg-white/5 border border-white/5 animate-pulse rounded-2xl ${
+                    size === 'large' ? 'md:col-span-2 md:row-span-2' :
+                    size === 'wide' ? 'md:col-span-2 md:row-span-1' :
+                    size === 'tall' ? 'md:col-span-1 md:row-span-2' :
+                    'md:col-span-1 md:row-span-1'
+                  }`}
+                ></div>
+              );
+            })}
           </div>
         ) : projects.length === 0 ? (
           <div className="w-full h-64 flex items-center justify-center text-gray-500 border border-white/10 rounded-2xl bg-white/5">
@@ -135,10 +152,12 @@ export default function PortfolioGrid() {
                     <div className="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-colors duration-500 z-10"></div>
                     
                     {/* Notice we use project.coverImg now, mapping directly from Firebase */}
-                    <img 
-                      src={project.coverImg} 
+                    <Image 
+                      src={project.coverImg || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop"} 
                       alt={project.title}
-                      className="object-cover w-full h-full transition-transform duration-700 group-hover:scale-110 group-hover:blur-[2px]"
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                      className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:blur-[2px]"
                     />
 
                     {/* Content Overlay */}

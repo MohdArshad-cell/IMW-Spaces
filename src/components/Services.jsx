@@ -108,8 +108,11 @@ export default function Services() {
             variants={cardVariants}
             className="group relative bg-white p-8 border border-gray-200 hover:border-black transition-all duration-500 overflow-hidden flex flex-col justify-between min-h-[360px] shadow-[0_8px_30px_rgb(0,0,0,0.02)] hover:shadow-2xl hover:shadow-black/5"
             >
+              {/* New Hover Gradient Background */}
+              <div className="absolute inset-0 bg-gradient-to-br from-black/[0.03] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-0 pointer-events-none"></div>
+
               {/* Massive, Boosted Background Number - Made darker and bolder */}
-              <span className="absolute -bottom-10 -right-4 text-[200px] font-extrabold text-gray-100/80 group-hover:text-gray-100 transition-colors duration-500 z-0 pointer-events-none leading-none select-none tracking-tighter">
+              <span className="absolute -bottom-10 -right-4 text-[200px] font-extrabold text-gray-100/80 group-hover:text-gray-200 transition-all duration-500 group-hover:-translate-y-4 group-hover:scale-105 z-0 pointer-events-none leading-none select-none tracking-tighter">
                 {service.num}
               </span>
 
