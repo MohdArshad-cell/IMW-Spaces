@@ -1,36 +1,82 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# IMW Spaces - Premium Architecture & Interior Portfolio
 
-## Getting Started
+![IMW Spaces](https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1200&auto=format&fit=crop)
 
-First, run the development server:
+A cutting-edge, high-performance portfolio website designed for a premium architecture and interior design agency. Built with a focus on immersive visuals, smooth animations, and a seamless user experience.
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## ✨ Features
+
+- **Immersive Visuals**: High-end dark mode aesthetics with cinematic film grain overlays and glassmorphism elements.
+- **Advanced Animations**: Powered by Framer Motion, featuring staggered text reveals, magnetic buttons that pull towards the cursor, and scroll parallax on images.
+- **Buttery Smooth Scrolling**: Integrated Lenis smooth scroll for a native, app-like cinematic browsing experience.
+- **Dynamic Portfolio**: Masonry grid layout with a custom, fully animated fullscreen lightbox for viewing project galleries.
+- **Admin Dashboard**: A secure, Firebase-authenticated control panel to manage projects, upload images (via Cloudinary), and track inbound client leads.
+- **Lead Generation**: A beautifully designed contact form with built-in Honeypot spam protection.
+
+## 🛠️ Tech Stack
+
+- **Framework**: Next.js 16 (App Router)
+- **Styling**: Tailwind CSS
+- **Animations**: Framer Motion
+- **Scroll Hijacking**: Lenis (@studio-freight/react-lenis)
+- **Icons**: Lucide React
+- **Backend & Database**: Firebase (Auth, Firestore)
+- **Image Hosting**: Cloudinary API
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+You will need Node.js (v18 or higher) and npm installed on your machine. You will also need to set up a Firebase project and a Cloudinary account for media storage.
+
+### Environment Variables
+
+Create a `.env.local` file in the root directory and add your Firebase and Cloudinary credentials:
+
+```env
+# Firebase Configuration
+NEXT_PUBLIC_FIREBASE_API_KEY=your_api_key
+NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN=your_project.firebaseapp.com
+NEXT_PUBLIC_FIREBASE_PROJECT_ID=your_project_id
+NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET=your_project.appspot.com
+NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+NEXT_PUBLIC_FIREBASE_APP_ID=your_app_id
+
+# Cloudinary Configuration
+NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME=your_cloud_name
+NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET=your_upload_preset
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Installation
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/MohdArshad-cell/IMW-Spaces.git
+   ```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
 
-## Learn More
+3. Run the development server:
+   ```bash
+   npm run dev
+   ```
 
-To learn more about Next.js, take a look at the following resources:
+4. Open [http://localhost:3000](http://localhost:3000) in your browser to view the application.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## 📂 Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- `src/app/` - Next.js App Router pages and global layouts.
+  - `/admin` - Secure dashboard for content management.
+  - `/projects/[slug]` - Dynamic project detail pages with galleries.
+- `src/components/` - Reusable UI components (Hero, Services, PortfolioGrid, MagneticButton, CustomCursor, etc.)
+- `src/lib/` - Configuration files (Firebase setup).
 
-## Deploy on Vercel
+## 🛡️ Security
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The contact form implements a hidden Honeypot field. Bots scraping the page will automatically fill this hidden field out, which silently rejects the submission to prevent spam in your database.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+---
+*Designed & Engineered for maximum impact.*
