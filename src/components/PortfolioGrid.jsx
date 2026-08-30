@@ -1,11 +1,34 @@
 "use client";
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect, useRef } from "react";
+import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Loader2 } from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import { collection, getDocs } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+
+function ParallaxImage({ src, alt, className }) {
+  const ref = useRef(null);
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ["start end", "end start"]
+  });
+  const y = useTransform(scrollYProgress, [0, 1], ["-15%", "15%"]);
+
+  return (
+    <div ref={ref} className="absolute inset-0 w-full h-full overflow-hidden pointer-events-none">
+      <motion.div style={{ y }} className="absolute inset-0 w-full h-[130%] -top-[15%]">
+        <Image 
+          src={src} 
+          alt={alt}
+          fill
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+          className={className}
+        />
+      </motion.div>
+    </div>
+  );
+}
 
 export default function PortfolioGrid() {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -152,11 +175,9 @@ export default function PortfolioGrid() {
                     <div className="absolute inset-0 bg-black/60 group-hover:bg-black/20 transition-colors duration-500 z-10"></div>
                     
                     {/* Notice we use project.coverImg now, mapping directly from Firebase */}
-                    <Image 
+                    <ParallaxImage 
                       src={project.coverImg || "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=800&auto=format&fit=crop"} 
                       alt={project.title}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                       className="object-cover transition-transform duration-700 group-hover:scale-110 group-hover:blur-[2px]"
                     />
 

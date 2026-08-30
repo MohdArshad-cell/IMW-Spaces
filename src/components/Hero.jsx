@@ -2,6 +2,8 @@
 import { motion } from "framer-motion";
 import { ArrowRight, ChevronDown } from "lucide-react";
 import Link from "next/link";
+import RevealText from "@/components/RevealText";
+import MagneticButton from "@/components/MagneticButton";
 
 export default function Hero() {
   // Stagger animation setup for smoother content loading
@@ -54,12 +56,9 @@ export default function Hero() {
         animate="visible"
         className="relative z-10 max-w-5xl mx-auto text-white mt-16"
       >
-        <motion.h1 
-          variants={itemVariants}
-          className="text-5xl md:text-8xl font-light tracking-tighter mb-6 leading-tight"
-        >
-          Shaping <span className="font-bold">Premium</span> Spaces.
-        </motion.h1>
+        <h1 className="text-5xl md:text-8xl font-light tracking-tighter mb-6 leading-tight">
+          <RevealText text="Shaping Premium Spaces." delay={0.3} />
+        </h1>
         
         <motion.p 
           variants={itemVariants}
@@ -72,14 +71,18 @@ export default function Hero() {
           variants={itemVariants}
           className="flex flex-col sm:flex-row gap-6 justify-center items-center"
         >
-          <Link href="#contact" className="w-full sm:w-auto bg-white text-black px-10 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-gray-100 transition-all flex items-center justify-center gap-2 hover:gap-4">
-            Start a Project <ArrowRight size={18} />
-          </Link>
+          <MagneticButton>
+            <Link href="#contact" className="w-full sm:w-auto bg-white text-black px-10 py-4 rounded-full text-sm font-semibold tracking-wide hover:bg-gray-100 transition-all flex items-center justify-center gap-2 hover:gap-4">
+              Start a Project <ArrowRight size={18} />
+            </Link>
+          </MagneticButton>
           
-          {/* Glassmorphism Button */}
-          <Link href="#portfolio" className="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/40 transition-all">
-            Explore Portfolio
-          </Link>
+          <MagneticButton>
+            {/* Glassmorphism Button */}
+            <Link href="#portfolio" className="w-full sm:w-auto bg-white/5 backdrop-blur-md border border-white/20 text-white px-10 py-4 rounded-full text-sm font-medium tracking-wide hover:bg-white/10 hover:border-white/40 transition-all">
+              Explore Portfolio
+            </Link>
+          </MagneticButton>
         </motion.div>
       </motion.div>
 

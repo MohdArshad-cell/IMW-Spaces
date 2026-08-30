@@ -3,6 +3,8 @@ import "./globals.css";
 import Navbar from "@/components/Navbar"; // Ensure your path is correct
 import Footer from "@/components/Footer"; // Ensure your path is correct
 import CustomCursor from "@/components/CustomCursor";
+import NoiseOverlay from "@/components/NoiseOverlay";
+import { ReactLenis } from "lenis/react";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -31,10 +33,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className="scroll-smooth">
       <body className={`${inter.className} bg-[#0A0A0A] text-white antialiased selection:bg-white selection:text-black cursor-none`}>
-        <CustomCursor />
-        <Navbar />
-        <main>{children}</main>
-        <Footer />
+        <ReactLenis root>
+          <NoiseOverlay />
+          <CustomCursor />
+          <Navbar />
+          <main>{children}</main>
+          <Footer />
+        </ReactLenis>
       </body>
     </html>
   );

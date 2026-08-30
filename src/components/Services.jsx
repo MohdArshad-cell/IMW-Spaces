@@ -1,6 +1,7 @@
 "use client";
 import { motion } from "framer-motion";
 import { Building2, Home, Blocks, PenTool, ArrowRight } from "lucide-react";
+import RevealText from "@/components/RevealText";
 
 export default function Services() {
   const services = [
@@ -69,16 +70,9 @@ export default function Services() {
             >
               Core Expertise
             </motion.h2>
-            <motion.h3 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-100px" }}
-              transition={{ delay: 0.1 }}
-              className="text-4xl md:text-6xl font-light tracking-tight text-black leading-tight"
-            >
-              From raw concept to <br className="hidden md:block" />
-              <span className="font-medium">flawless execution.</span>
-            </motion.h3>
+            <h3 className="text-4xl md:text-6xl font-light tracking-tight text-black leading-tight mt-4">
+              <RevealText text="From raw concept to flawless execution." />
+            </h3>
           </div>
           
           <motion.div 

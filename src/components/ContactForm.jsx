@@ -4,6 +4,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Mail, MapPin, Phone, ArrowRight, ChevronDown, Loader2, CheckCircle2 } from "lucide-react";
 import { collection, addDoc } from "firebase/firestore";
 import { db } from "@/lib/firebase";
+import MagneticButton from "@/components/MagneticButton";
 
 export default function ContactForm() {
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -160,9 +161,11 @@ export default function ContactForm() {
                 <label htmlFor="details" className="absolute text-sm text-gray-500 duration-300 transform -translate-y-6 scale-75 top-3 -z-10 origin-[0] peer-focus:left-0 peer-focus:text-white peer-placeholder-shown:scale-100 peer-placeholder-shown:translate-y-0 peer-focus:scale-75 peer-focus:-translate-y-6">Project Details</label>
               </div>
 
-              <button type="submit" disabled={loading} className="w-full bg-white text-black px-8 py-5 rounded-full text-sm font-semibold tracking-wider uppercase hover:bg-gray-200 transition-colors flex items-center justify-center gap-3 mt-8 disabled:opacity-50">
-                {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Submit Request"} {loading ? "" : <ArrowRight size={18} />}
-              </button>
+              <MagneticButton className="w-full mt-8">
+                <button type="submit" disabled={loading} className="w-full bg-white text-black px-8 py-5 rounded-full text-sm font-semibold tracking-wider uppercase hover:bg-gray-200 transition-colors flex items-center justify-center gap-3 disabled:opacity-50">
+                  {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : "Submit Request"} {loading ? "" : <ArrowRight size={18} />}
+                </button>
+              </MagneticButton>
             </form>
           )}
         </motion.div>
