@@ -28,7 +28,7 @@ export default function Hero() {
   };
 
   return (
-    <section className="relative w-full h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden bg-black">
+    <section className="relative w-full min-h-screen flex flex-col justify-center items-center text-center px-4 pt-32 pb-24 overflow-hidden bg-black">
       
       {/* Animated Background Video */}
       <motion.div 
@@ -54,10 +54,10 @@ export default function Hero() {
         variants={containerVariants}
         initial="hidden"
         animate="visible"
-        className="relative z-10 max-w-5xl mx-auto text-white mt-16"
+        className="relative z-10 max-w-5xl mx-auto text-white flex flex-col items-center justify-center w-full"
       >
-        <h1 className="text-5xl md:text-8xl font-light tracking-tighter mb-6 leading-tight">
-          <RevealText text="Shaping Premium Spaces." delay={0.3} />
+        <h1 className="text-5xl md:text-7xl lg:text-8xl font-light tracking-tighter mb-6 leading-tight flex justify-center text-center">
+          <RevealText text="Shaping Premium Spaces." delay={0.3} className="justify-center" />
         </h1>
         
         <motion.p 
@@ -86,12 +86,12 @@ export default function Hero() {
         </motion.div>
       </motion.div>
 
-      {/* Stats - Shifted slightly up so they don't hit the absolute bottom */}
+      {/* Stats - Flow naturally below the buttons to prevent overlap */}
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 1.5, duration: 1 }}
-        className="absolute bottom-24 z-10 flex gap-16 text-white/80 text-xs tracking-widest uppercase"
+        className="relative z-10 flex gap-16 text-white/80 text-xs tracking-widest uppercase mt-20"
       >
         <div className="text-center flex flex-col items-center">
           <span className="block text-4xl font-bold text-white mb-2">3500+</span>
