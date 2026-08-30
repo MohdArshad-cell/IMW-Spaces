@@ -1,8 +1,9 @@
 "use client";
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, Loader2 } from "lucide-react";
+import Image from "next/image";
+import { ArrowLeft, ArrowRight, Loader2, X, ChevronLeft, ChevronRight } from "lucide-react";
 import { useParams } from "next/navigation";
 import { collection, getDocs, query, where } from "firebase/firestore";
 import { db } from "@/lib/firebase";
@@ -13,6 +14,19 @@ export default function ProjectDetail() {
   
   const [project, setProject] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [lightboxIndex, setLightboxIndex] = useState(null);
+
+  // Keydown listener for Lightbox
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (lightboxIndex === null || !project || !project.gallery) return;
+      if (e.key === "Escape") setLightboxIndex(null);
+      if (e.key === "ArrowRight") setLightboxIndex((prev) => (prev + 1) % project.gallery.length);
+      if (e.key === "ArrowLeft") setLightboxIndex((prev) => (prev - 1 + project.gallery.length) % project.gallery.length);
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, [lightboxIndex, project]);
 
   useEffect(() => {
     const fetchProject = async () => {
@@ -61,13 +75,15 @@ export default function ProjectDetail() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="break-inside-avoid overflow-hidden rounded-xl bg-gray-900 group"
+                className="break-inside-avoid overflow-hidden rounded-xl bg-gray-900 group cursor-pointer relative"
+                onClick={() => setLightboxIndex(index)}
               >
                 <img 
                   src={imgUrl} 
                   alt={`${project.title} - view ${index + 1}`} 
                   className="w-full h-auto object-cover transition-transform duration-700 group-hover:scale-105" 
                 />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/20 transition-colors duration-300"></div>
               </motion.div>
             ))}
           </div>
@@ -83,10 +99,16 @@ export default function ProjectDetail() {
       <section className="relative w-full h-[80vh] flex items-end pb-16 px-4 md:px-8">
         <div className="absolute inset-0 z-0">
           <div className="absolute inset-0 bg-gradient-to-t from-[#0A0A0A] via-[#0A0A0A]/40 to-transparent z-10"></div>
-          <motion.img 
+          <motion.div 
             initial={{ scale: 1.05 }} animate={{ scale: 1 }} transition={{ duration: 1.5, ease: "easeOut" }}
-            src={project.coverImg} alt={project.title} className="w-full h-full object-cover"
-          />
+            className="w-full h-full relative"
+          >
+            <Image 
+              src={project.coverImg} alt={project.title} 
+              fill priority sizes="100vw"
+              className="object-cover"
+            />
+          </motion.div>
         </div>
         <div className="relative z-20 max-w-7xl mx-auto w-full">
           <Link href="/projects" className="inline-flex items-center gap-2 text-gray-400 hover:text-white transition-colors mb-8 text-sm uppercase tracking-widest font-semibold">
@@ -132,6 +154,58 @@ export default function ProjectDetail() {
           </div>
         </Link>
       </section>
+
+      {/* 6. LIGHTBOX */}
+      <AnimatePresence>
+        {lightboxIndex !== null && (
+          <motion.div 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center backdrop-blur-sm"
+          >
+            <button 
+              onClick={() => setLightboxIndex(null)}
+              className="absolute top-8 right-8 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-2 rounded-full transition-colors z-50"
+            >
+              <X size={24} />
+            </button>
+            
+            <button 
+              onClick={() => setLightboxIndex((prev) => (prev - 1 + project.gallery.length) % project.gallery.length)}
+              className="absolute left-4 md:left-8 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50"
+            >
+              <ChevronLeft size={32} />
+            </button>
+
+            <motion.div 
+              key={lightboxIndex}
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ duration: 0.3 }}
+              className="relative w-full h-full max-w-5xl max-h-[85vh] p-4 flex items-center justify-center"
+            >
+              <img 
+                src={project.gallery[lightboxIndex]} 
+                alt="Lightbox view" 
+                className="max-w-full max-h-full object-contain shadow-2xl"
+              />
+            </motion.div>
+
+            <button 
+              onClick={() => setLightboxIndex((prev) => (prev + 1) % project.gallery.length)}
+              className="absolute right-4 md:right-8 text-white/70 hover:text-white bg-white/10 hover:bg-white/20 p-3 rounded-full transition-colors z-50"
+            >
+              <ChevronRight size={32} />
+            </button>
+            
+            <div className="absolute bottom-8 left-1/2 -translate-x-1/2 text-white/50 text-sm tracking-widest font-semibold">
+              {lightboxIndex + 1} / {project.gallery.length}
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
     </main>
   );

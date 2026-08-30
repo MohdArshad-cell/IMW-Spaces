@@ -8,3 +8,9 @@
     @apply bg-[#FAFAFA] text-[#222222] antialiased;
   }
 }
+
+@media (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
